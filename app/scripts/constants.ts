@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS = {
   isGrokHidden: true,
   isPremiumHidden: true,
   isCreatorStudioHidden: false,
+  isConnectHidden: false,
 } as const;
 
 export const SECTION_STATES = {
