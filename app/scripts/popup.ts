@@ -43,7 +43,11 @@ async function updateStorageAndNotify(updates: Record<string, boolean>) {
     };
 
     await new Promise<void>((resolve) =>
-      chrome.tabs.sendMessage(tabId, message, resolve)
+      chrome.tabs.sendMessage(tabId, message, () => {
+        // X以外のタブなど受信側がいない場合のエラーは、参照して未処理扱いを防ぐ
+        void chrome.runtime.lastError;
+        resolve();
+      })
     );
   }
 }
