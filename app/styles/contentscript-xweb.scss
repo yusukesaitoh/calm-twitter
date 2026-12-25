@@ -42,7 +42,7 @@ body {
       section:has([role="link"][data-href] .x-avatar),
       section:has(a[href^="/i/trending/"]),
       :is(section, [role="complementary"]):has(a[href^="/i/premium_sign_up"]) {
-        visibility: hidden !important;
+        display: none !important;
       }
     }
   }
