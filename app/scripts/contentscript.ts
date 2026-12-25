@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS, SettingKey } from "./constants";
+import { getMessage } from "./i18n";
 import "../styles/contentscript.scss";
 import "../styles/contentscript-xweb.scss";
 
@@ -86,7 +87,7 @@ function setupCalmText() {
 }
 
 function addCalmText() {
-  const calmText = chrome.i18n.getMessage("textCalm");
+  const calmText = getMessage("textCalm");
   if (!calmText) return;
 
   addStyle(`

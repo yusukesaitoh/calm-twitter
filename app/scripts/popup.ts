@@ -4,6 +4,7 @@ import {
   SECTION_STATES,
   SectionStateKey,
 } from "./constants";
+import { getMessage } from "./i18n";
 
 // 初期化処理
 document.addEventListener("DOMContentLoaded", async () => {
@@ -17,7 +18,7 @@ function localize() {
   const htmlContent = document.documentElement.innerHTML;
   const localizedContent = htmlContent.replace(
     /__MSG_(\w+)__/g,
-    (_, key) => chrome.i18n.getMessage(key) || ""
+    (_, key) => getMessage(key) || ""
   );
   if (htmlContent !== localizedContent) {
     document.documentElement.innerHTML = localizedContent;
