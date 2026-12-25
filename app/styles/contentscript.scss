@@ -1,12 +1,14 @@
 body {
   &.isExploreHidden {
-    a[data-testid="AppTabBar_Explore_Link"] {
+    a[data-testid="AppTabBar_Explore_Link"],
+    div#layers [role="menu"] a[href="/explore"] {
       display: none !important;
     }
   }
 
   &.isGrokHidden {
-    header a[href*="/i/grok"] {
+    header a[href*="/i/grok"],
+    div#layers [role="menu"] a[href*="/i/grok"] {
       display: none !important;
     }
 
@@ -17,26 +19,32 @@ body {
 
 
   &.isPremiumHidden {
-    header a[href*="/i/premium_sign_up"] {
+    header a[href*="/i/premium_sign_up"],
+    div#layers [role="menu"] a[href*="/i/premium_sign_up"] {
       display: none !important;
     }
   }
 
   &.isCreatorStudioHidden {
-    header a[href*="/i/jf/creators/studio"] {
+    header a[href*="/i/jf/creators/studio"],
+    div#layers [role="menu"] a[href*="/i/jf/creators/studio"] {
       display: none !important;
     }
   }
 
   &.isTrendsHidden {
     div[data-testid="sidebarColumn"] {
+      div:has(> aside > a[href="/i/premium_sign_up"]),
       div:has(> div > aside > a[href="/i/premium_sign_up"]),
+      div:has(> aside > ul > li[data-testid="UserCell"]),
       div:has(> div > aside > ul > li[data-testid="UserCell"]),
       div:has(> section div > div > div[data-testid="trend"]),
       div:has(> div[data-testid="placementTracking"] > button div[data-testid="pill-contents-container"] div[data-testid="UserAvatar-Container-unknown"]),
       div[data-testid="super-upsell-UpsellCardRenderProperties"],
       div:has(> div[data-testid="news_sidebar"]) {
-        visibility: hidden !important;
+        &:not(:has(form[role="search"])) {
+          display: none !important;
+        }
       }
     }
   }

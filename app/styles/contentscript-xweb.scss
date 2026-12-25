@@ -1,0 +1,147 @@
+// 新UI(x-web)向けのスタイル
+
+// ボタン内の先頭の子要素はアイコンなので、それ以外を数字として扱う
+$count: "button > span > span:not(:first-child)";
+$reactions: '[data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"], [data-engagement-action="bookmark"]';
+
+$nav-link: ':is(nav:has(> a[href="/home"]), [data-slot="xds-menu-content"]) a';
+
+body {
+  &.isExploreHidden {
+    #{$nav-link}[href="/explore"] {
+      display: none !important;
+    }
+  }
+
+  &.isGrokHidden {
+    #{$nav-link}[href="/i/grok"],
+    [data-slot="xds-dock-window"]:has(> [data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"]) {
+      display: none !important;
+    }
+  }
+
+  &.isPremiumHidden {
+    #{$nav-link}[href^="/i/premium_sign_up"] {
+      display: none !important;
+    }
+  }
+
+  &.isCreatorStudioHidden {
+    #{$nav-link}[href="/i/jf/creators/studio"] {
+      display: none !important;
+    }
+  }
+
+  &.isTrendsHidden {
+    main + aside {
+      section:has(> a[href="/explore"]),
+      section:has([data-who-to-follow]),
+      // 関連性の高いアカウント
+      section:has([role="link"][data-href] .x-avatar),
+      section:has(a[href^="/i/trending/"]),
+      :is(section, [role="complementary"]):has(a[href^="/i/premium_sign_up"]) {
+        &:not(:has(form[role="search"])) {
+          display: none !important;
+        }
+      }
+    }
+  }
+
+  &.isReactionNumberHidden article:not(:hover),
+  &.isReactionNumberHidden.isReactionNumberAlwaysHidden article {
+    :is(#{$reactions}) #{$count} {
+      opacity: 0 !important;
+    }
+  }
+
+  // 詳細ページの投稿(tabindex="-1")と画像ビューア
+  &.isReactionNumberDetailHidden {
+    [data-navigation-stop][tabindex="-1"] > article:not(:hover),
+    [role="dialog"] [role="group"]:not(:hover) {
+      :is(#{$reactions}) #{$count} {
+        opacity: 0 !important;
+      }
+    }
+
+    &.isReactionNumberAlwaysHidden {
+      [data-navigation-stop][tabindex="-1"] > article,
+      [role="dialog"] [role="group"] {
+        :is(#{$reactions}) #{$count} {
+          opacity: 0 !important;
+        }
+      }
+    }
+  }
+
+  &.isViewCountHidden :is(article, [role="dialog"]) {
+    // タイムラインの表示回数
+    [data-engagement-action="generic"] #{$count},
+    a[href$="/analytics"] > span > span:not(:first-child) {
+      display: none;
+    }
+
+    // 詳細ページの日時の横に並ぶ表示回数と、その間の区切り文字
+    span:has(> a[href*="/status/"]) + span[aria-hidden="true"]:has(+ a[href*="/status/"]),
+    span:has(> a[href*="/status/"]) + span[aria-hidden="true"] + a[href*="/status/"],
+    [aria-hidden="true"]:has(+ a[href$="/analytics"]),
+    [aria-hidden="true"] + a[href$="/analytics"] {
+      display: none;
+    }
+  }
+
+  &.isFollowingNumberHidden {
+    a[href$="/following"] > div > span:first-child {
+      display: none !important;
+    }
+  }
+
+  &.isFollowerNumberHidden {
+    a[href$="/verified_followers"] > div > span:first-child,
+    a[href$="/followers"] > div > span:first-child {
+      display: none !important;
+    }
+  }
+
+  &.isWhoToFollowHidden {
+    main li > :has(a[href^="/i/connect_people"]):not(:has(article)) {
+      display: none !important;
+    }
+  }
+
+  // 文言(--calm-text)はcontentscript.tsで設定する
+  &.showCalmText {
+    a[aria-label]:is([href="/"], [href="/home"]):has(> svg):not(nav a, main a) {
+      position: relative;
+
+      &::after {
+        content: var(--calm-text);
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-weight: 700;
+        font-size: 10px;
+        line-height: 1;
+        color: inherit;
+        font-family: sans-serif;
+
+        @media screen and (min-width: 1280px) {
+          bottom: auto;
+          left: 100%;
+          transform: none;
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+html[data-app-env] body.isFontChanged {
+  &:lang(ja),
+  [lang]:lang(ja),
+  .font-chirp:lang(ja) {
+    font-family: var(--x-font-emoji-overrides, "XEmojiOverrides"), -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+  }
+}
