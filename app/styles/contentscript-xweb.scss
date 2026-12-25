@@ -34,11 +34,12 @@ body {
     }
   }
 
-  // トレンド、おすすめユーザー、ニュース、Premiumの勧誘
+  // トレンド、おすすめユーザー、関連性の高いアカウント、ニュース、Premiumの勧誘
   &.isTrendsHidden {
     main + aside {
       section:has(> a[href="/explore"]),
       section:has([data-who-to-follow]),
+      section:has([role="link"][data-href] .x-avatar),
       section:has(a[href^="/i/trending/"]),
       :is(section, [role="complementary"]):has(a[href^="/i/premium_sign_up"]) {
         visibility: hidden !important;
