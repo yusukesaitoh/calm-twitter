@@ -1,0 +1,84 @@
+// 刷新後のX(x-web)向けのスタイル
+// data-testidが廃止されているため、data-engagement-actionやhrefなど言語に依存しない属性で特定する
+
+// ボタン内の先頭の子要素はアイコンなので、それ以外を数字として扱う
+$count: "button > span > span:not(:first-child)";
+$reactions: '[data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"], [data-engagement-action="bookmark"]';
+
+body {
+  &.isTrendsHidden {
+    aside section:has(> a[href="/explore"]) {
+      visibility: hidden !important;
+    }
+  }
+
+  &.isReactionNumberHidden article:not(:hover),
+  &.isReactionNumberHidden.isReactionNumberAlwaysHidden article {
+    :is(#{$reactions}) #{$count} {
+      opacity: 0 !important;
+    }
+  }
+
+  &.isViewCountHidden article {
+    // タイムラインの表示回数
+    [data-engagement-action="generic"] #{$count} {
+      display: none;
+    }
+
+    // 詳細ページの日時の横に並ぶ表示回数と、その間の区切り文字
+    span:has(> a[href*="/status/"]) + span[aria-hidden="true"]:has(+ a[href*="/status/"]),
+    span:has(> a[href*="/status/"]) + span[aria-hidden="true"] + a[href*="/status/"] {
+      display: none;
+    }
+  }
+
+  &.isFollowingNumberHidden {
+    a[href$="/following"] > div > span:first-child {
+      display: none !important;
+    }
+  }
+
+  &.isFollowerNumberHidden {
+    a[href$="/verified_followers"] > div > span:first-child,
+    a[href$="/followers"] > div > span:first-child {
+      display: none !important;
+    }
+  }
+
+  // 文言はcontentscript.tsで挿入する
+  &.showCalmText {
+    [data-app-frame-nav] a:has(> svg[data-icon="icon-logo-x"]) {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-weight: 700;
+        font-size: 10px;
+        line-height: 1;
+        color: inherit;
+        font-family: sans-serif;
+
+        // サイドバーが広がる幅ではロゴの右に置く
+        @media screen and (min-width: 1280px) {
+          bottom: auto;
+          left: 100%;
+          transform: none;
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+html[data-app-env] body.isFontChanged {
+  &:lang(ja),
+  [lang]:lang(ja),
+  .font-chirp:lang(ja) {
+    font-family: var(--x-font-emoji-overrides, "XEmojiOverrides"), -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+  }
+}
