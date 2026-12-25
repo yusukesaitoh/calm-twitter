@@ -91,9 +91,11 @@ function addCalmText() {
   if (!calmText) return;
 
   addStyle(`
-    body.showCalmText header[role="banner"] h1[role="heading"]::after,
-    body.showCalmText [data-app-frame-nav] a:has(> svg[data-icon="icon-logo-x"])::after {
-      content: "${calmText}";
+    :root {
+      --calm-text: "${calmText}";
+    }
+    body.showCalmText header[role="banner"] h1[role="heading"]::after {
+      content: var(--calm-text);
     }
   `);
 }

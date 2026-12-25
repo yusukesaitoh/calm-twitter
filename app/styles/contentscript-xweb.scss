@@ -5,10 +5,44 @@
 $count: "button > span > span:not(:first-child)";
 $reactions: '[data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"], [data-engagement-action="bookmark"]';
 
+// メインナビのリンク
+$nav-link: 'nav:has(> a[href="/home"]) a';
+
 body {
+  &.isExploreHidden {
+    #{$nav-link}[href="/explore"] {
+      display: none !important;
+    }
+  }
+
+  &.isGrokHidden {
+    #{$nav-link}[href="/i/grok"],
+    [data-slot="xds-dock-window"]:has(> [data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"]) {
+      display: none !important;
+    }
+  }
+
+  &.isPremiumHidden {
+    #{$nav-link}[href^="/i/premium_sign_up"] {
+      display: none !important;
+    }
+  }
+
+  &.isCreatorStudioHidden {
+    #{$nav-link}[href="/i/jf/creators/studio"] {
+      display: none !important;
+    }
+  }
+
+  // トレンド、おすすめユーザー、ニュース、Premiumの勧誘
   &.isTrendsHidden {
-    aside section:has(> a[href="/explore"]) {
-      visibility: hidden !important;
+    main + aside {
+      section:has(> a[href="/explore"]),
+      section:has([data-who-to-follow]),
+      section:has(a[href^="/i/trending/"]),
+      :is(section, [role="complementary"]):has(a[href^="/i/premium_sign_up"]) {
+        visibility: hidden !important;
+      }
     }
   }
 
@@ -19,15 +53,37 @@ body {
     }
   }
 
-  &.isViewCountHidden article {
-    // タイムラインの表示回数
-    [data-engagement-action="generic"] #{$count} {
+  // 詳細ページの投稿(tabindex="-1")と画像ビューア
+  &.isReactionNumberDetailHidden {
+    [data-navigation-stop][tabindex="-1"] > article:not(:hover),
+    [role="dialog"] [role="group"]:not(:hover) {
+      :is(#{$reactions}) #{$count} {
+        opacity: 0 !important;
+      }
+    }
+
+    &.isReactionNumberAlwaysHidden {
+      [data-navigation-stop][tabindex="-1"] > article,
+      [role="dialog"] [role="group"] {
+        :is(#{$reactions}) #{$count} {
+          opacity: 0 !important;
+        }
+      }
+    }
+  }
+
+  &.isViewCountHidden :is(article, [role="dialog"]) {
+    // タイムラインの表示回数(未ログイン時はボタン、ログイン時はリンク)
+    [data-engagement-action="generic"] #{$count},
+    a[href$="/analytics"] > span > span:not(:first-child) {
       display: none;
     }
 
     // 詳細ページの日時の横に並ぶ表示回数と、その間の区切り文字
     span:has(> a[href*="/status/"]) + span[aria-hidden="true"]:has(+ a[href*="/status/"]),
-    span:has(> a[href*="/status/"]) + span[aria-hidden="true"] + a[href*="/status/"] {
+    span:has(> a[href*="/status/"]) + span[aria-hidden="true"] + a[href*="/status/"],
+    [aria-hidden="true"]:has(+ a[href$="/analytics"]),
+    [aria-hidden="true"] + a[href$="/analytics"] {
       display: none;
     }
   }
@@ -45,12 +101,20 @@ body {
     }
   }
 
-  // 文言はcontentscript.tsで挿入する
+  &.isWhoToFollowHidden {
+    main li > :has(a[href^="/i/connect_people"]):not(:has(article)) {
+      display: none !important;
+    }
+  }
+
+  // 文言(--calm-text)はcontentscript.tsで設定する
+  // ナビの「ホーム」やモバイル用ヘッダーのロゴは対象外
   &.showCalmText {
-    [data-app-frame-nav] a:has(> svg[data-icon="icon-logo-x"]) {
+    a[aria-label]:is([href="/"], [href="/home"]):has(> svg):not(nav a, main a) {
       position: relative;
 
       &::after {
+        content: var(--calm-text);
         position: absolute;
         bottom: 0;
         left: 50%;
