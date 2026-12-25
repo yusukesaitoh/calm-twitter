@@ -56,6 +56,9 @@
   "titleIsCreatorStudioHidden": {
     "message": "クリエイタースタジオを隠す"
   },
+  "titleIsConnectHidden": {
+    "message": "フォローするを隠す"
+  },
   "titleBasicSettings": {
     "message": "基本設定"
   },

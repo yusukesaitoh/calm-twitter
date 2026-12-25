@@ -32,6 +32,12 @@ body {
     }
   }
 
+  &.isConnectHidden {
+    #{$nav-link}[href="/i/connect_people"] {
+      display: none !important;
+    }
+  }
+
   &.isTrendsHidden {
     main + aside {
       section:has(> a[href="/explore"]),

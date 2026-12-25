@@ -32,6 +32,13 @@ body {
     }
   }
 
+  &.isConnectHidden {
+    header a[href*="/i/connect_people"],
+    div#layers [role="menu"] a[href*="/i/connect_people"] {
+      display: none !important;
+    }
+  }
+
   &.isTrendsHidden {
     div[data-testid="sidebarColumn"] {
       div:has(> aside > a[href="/i/premium_sign_up"]),
