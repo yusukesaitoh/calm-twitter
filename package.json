@@ -26,5 +26,8 @@
   },
   "dependencies": {
     "core-js": "^3.45.0"
+  },
+  "overrides": {
+    "node-html-parser": "^9.0.23"
   }
 }
