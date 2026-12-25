@@ -1,7 +1,7 @@
 {
   "name": "calm-twitter",
   "private": true,
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "This extension hides trending information from twitter timelines to make your mind calm.",
   "scripts": {
     "start": "npm run dev",
@@ -26,5 +26,8 @@
   },
   "dependencies": {
     "core-js": "^3.45.0"
+  },
+  "overrides": {
+    "node-html-parser": "^9.0.23"
   }
 }

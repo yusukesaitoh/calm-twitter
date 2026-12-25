@@ -60,6 +60,9 @@
   "titleIsCreatorStudioHidden": {
     "message": "Hide Creator Studio"
   },
+  "titleIsConnectHidden": {
+    "message": "Hide Follow"
+  },
   "titleBasicSettings": {
     "message": "Basic settings"
   },

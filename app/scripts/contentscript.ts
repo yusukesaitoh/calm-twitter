@@ -1,5 +1,7 @@
 import { DEFAULT_SETTINGS, SettingKey } from "./constants";
+import { getMessage } from "./i18n";
 import "../styles/contentscript.scss";
+import "../styles/contentscript-xweb.scss";
 
 type MessageType =
   | {
@@ -11,6 +13,8 @@ type MessageType =
       data: unknown;
     };
 
+let currentSettings: Partial<Record<SettingKey, boolean>> = {};
+
 // 初期化
 initializeSettings();
 setupCalmText();
@@ -20,6 +24,7 @@ async function initializeSettings() {
   const keys = Object.keys(DEFAULT_SETTINGS) as SettingKey[];
   const data = await getStorageValues(keys);
   applySettings(data);
+  keepSettingsApplied();
 }
 
 // ストレージから設定値を取得
@@ -41,23 +46,32 @@ function getStorageValues(
 }
 
 // 設定の適用
-function applySettings(settings: Record<SettingKey, boolean>) {
+function applySettings(settings: Partial<Record<SettingKey, boolean>>) {
+  currentSettings = { ...currentSettings, ...settings };
   const body = document.body;
-  Object.entries(settings).forEach(([key, enabled]) => {
+  Object.entries(currentSettings).forEach(([key, enabled]) => {
     body.classList.toggle(key, enabled);
   });
+}
+
+// X側の描画でbodyのクラスが消された場合に、設定を適用し直す
+function keepSettingsApplied() {
+  new MutationObserver(() => applySettings(currentSettings)).observe(
+    document.body,
+    { attributes: true, attributeFilter: ["class"] }
+  );
 }
 
 // メッセージリスナー
 chrome.runtime.onMessage.addListener(
   (request: MessageType, sender, sendResponse) => {
     if (request.type === "UPDATE_SETTINGS") {
-      const settingEntries = Object.entries(request.settings);
-      for (const [key, value] of settingEntries) {
-        if (Object.keys(DEFAULT_SETTINGS).includes(key)) {
-          document.body.classList.toggle(key, value);
-        }
-      }
+      const settings = Object.fromEntries(
+        Object.entries(request.settings).filter(([key]) =>
+          Object.keys(DEFAULT_SETTINGS).includes(key)
+        )
+      );
+      applySettings(settings);
     }
     sendResponse({ success: true });
   }
@@ -73,12 +87,15 @@ function setupCalmText() {
 }
 
 function addCalmText() {
-  const calmText = chrome.i18n.getMessage("textCalm");
+  const calmText = getMessage("textCalm");
   if (!calmText) return;
 
   addStyle(`
+    :root {
+      --calm-text: "${calmText}";
+    }
     body.showCalmText header[role="banner"] h1[role="heading"]::after {
-      content: "${calmText}";
+      content: var(--calm-text);
     }
   `);
 }
