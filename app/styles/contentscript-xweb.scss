@@ -5,8 +5,8 @@
 $count: "button > span > span:not(:first-child)";
 $reactions: '[data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"], [data-engagement-action="bookmark"]';
 
-// メインナビのリンク
-$nav-link: 'nav:has(> a[href="/home"]) a';
+// メインナビと「もっと見る」メニュー内のリンク
+$nav-link: ':is(nav:has(> a[href="/home"]), [data-slot="xds-menu-content"]) a';
 
 body {
   &.isExploreHidden {

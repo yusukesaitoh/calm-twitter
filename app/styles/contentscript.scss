@@ -1,12 +1,14 @@
 body {
   &.isExploreHidden {
-    a[data-testid="AppTabBar_Explore_Link"] {
+    a[data-testid="AppTabBar_Explore_Link"],
+    div#layers [role="menu"] a[href="/explore"] {
       display: none !important;
     }
   }
 
   &.isGrokHidden {
-    header a[href*="/i/grok"] {
+    header a[href*="/i/grok"],
+    div#layers [role="menu"] a[href*="/i/grok"] {
       display: none !important;
     }
 
@@ -17,13 +19,15 @@ body {
 
 
   &.isPremiumHidden {
-    header a[href*="/i/premium_sign_up"] {
+    header a[href*="/i/premium_sign_up"],
+    div#layers [role="menu"] a[href*="/i/premium_sign_up"] {
       display: none !important;
     }
   }
 
   &.isCreatorStudioHidden {
-    header a[href*="/i/jf/creators/studio"] {
+    header a[href*="/i/jf/creators/studio"],
+    div#layers [role="menu"] a[href*="/i/jf/creators/studio"] {
       display: none !important;
     }
   }
