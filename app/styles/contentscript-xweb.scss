@@ -4,7 +4,7 @@
 $count: "button > span > span:not(:first-child)";
 $reactions: '[data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"], [data-engagement-action="bookmark"]';
 
-$nav-link: ':is(nav:has(> a[href="/home"]), [data-slot="xds-menu-content"]) a';
+$nav-link: ':is(nav:has(a[href="/home"]), [data-slot="xds-menu-content"]) a';
 
 body {
   &.isExploreHidden {
