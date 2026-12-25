@@ -34,13 +34,19 @@ body {
 
   &.isTrendsHidden {
     div[data-testid="sidebarColumn"] {
+      // asideの深さはページによって異なるため、1つ上と2つ上のdivを対象にする
+      div:has(> aside > a[href="/i/premium_sign_up"]),
       div:has(> div > aside > a[href="/i/premium_sign_up"]),
+      div:has(> aside > ul > li[data-testid="UserCell"]),
       div:has(> div > aside > ul > li[data-testid="UserCell"]),
       div:has(> section div > div > div[data-testid="trend"]),
       div:has(> div[data-testid="placementTracking"] > button div[data-testid="pill-contents-container"] div[data-testid="UserAvatar-Container-unknown"]),
       div[data-testid="super-upsell-UpsellCardRenderProperties"],
       div:has(> div[data-testid="news_sidebar"]) {
-        display: none !important;
+        // 検索バーを含む右カラム全体は隠さない
+        &:not(:has(form[role="search"])) {
+          display: none !important;
+        }
       }
     }
   }
