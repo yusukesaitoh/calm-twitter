@@ -1,11 +1,9 @@
-// 刷新後のX(x-web)向けのスタイル
-// data-testidが廃止されているため、data-engagement-actionやhrefなど言語に依存しない属性で特定する
+// 新UI(x-web)向けのスタイル
 
 // ボタン内の先頭の子要素はアイコンなので、それ以外を数字として扱う
 $count: "button > span > span:not(:first-child)";
 $reactions: '[data-engagement-action="reply"], [data-engagement-action="retweet"], [data-engagement-action="like"], [data-engagement-action="bookmark"]';
 
-// メインナビと「もっと見る」メニュー内のリンク
 $nav-link: ':is(nav:has(> a[href="/home"]), [data-slot="xds-menu-content"]) a';
 
 body {
@@ -34,11 +32,11 @@ body {
     }
   }
 
-  // トレンド、おすすめユーザー、関連性の高いアカウント、ニュース、Premiumの勧誘
   &.isTrendsHidden {
     main + aside {
       section:has(> a[href="/explore"]),
       section:has([data-who-to-follow]),
+      // 関連性の高いアカウント
       section:has([role="link"][data-href] .x-avatar),
       section:has(a[href^="/i/trending/"]),
       :is(section, [role="complementary"]):has(a[href^="/i/premium_sign_up"]) {
@@ -76,7 +74,7 @@ body {
   }
 
   &.isViewCountHidden :is(article, [role="dialog"]) {
-    // タイムラインの表示回数(未ログイン時はボタン、ログイン時はリンク)
+    // タイムラインの表示回数
     [data-engagement-action="generic"] #{$count},
     a[href$="/analytics"] > span > span:not(:first-child) {
       display: none;
@@ -111,7 +109,6 @@ body {
   }
 
   // 文言(--calm-text)はcontentscript.tsで設定する
-  // ナビの「ホーム」やモバイル用ヘッダーのロゴは対象外
   &.showCalmText {
     a[aria-label]:is([href="/"], [href="/home"]):has(> svg):not(nav a, main a) {
       position: relative;
@@ -129,7 +126,6 @@ body {
         color: inherit;
         font-family: sans-serif;
 
-        // サイドバーが広がる幅ではロゴの右に置く
         @media screen and (min-width: 1280px) {
           bottom: auto;
           left: 100%;

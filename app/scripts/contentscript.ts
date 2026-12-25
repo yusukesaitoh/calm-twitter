@@ -12,7 +12,6 @@ type MessageType =
       data: unknown;
     };
 
-// 現在bodyに適用している設定値
 let currentSettings: Partial<Record<SettingKey, boolean>> = {};
 
 // 初期化
