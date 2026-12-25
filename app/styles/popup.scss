@@ -42,7 +42,10 @@ h1 {
 }
 
 .toggle-all {
-  margin-left: 10px;
+  align-self: stretch;
+  margin: -10px -10px -10px 0;
+  padding: 10px;
+  cursor: pointer;
   white-space: nowrap;
   font-size: 0.9rem;
   position: relative;
