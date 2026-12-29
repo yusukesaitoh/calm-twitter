@@ -22,9 +22,11 @@ This extension hides trending information from twitter timelines to make your mi
 ## Additional Features (can be toggled in settings)
 
 ### Navigation
+- Hide Calls
 - Hide Grok
-- Hide Premium
 - Hide Creator Studio
+- Hide Articles
+- Hide Premium
 - Hide Follow
 
 ### User Numbers

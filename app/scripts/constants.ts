@@ -15,6 +15,8 @@ export const DEFAULT_SETTINGS = {
   isPremiumHidden: true,
   isCreatorStudioHidden: false,
   isConnectHidden: false,
+  isCallsHidden: false,
+  isArticlesHidden: false,
 } as const;
 
 export const SECTION_STATES = {

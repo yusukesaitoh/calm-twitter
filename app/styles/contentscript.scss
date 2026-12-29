@@ -39,6 +39,20 @@ body {
     }
   }
 
+  &.isCallsHidden {
+    header a[href*="/i/calls"],
+    div#layers [role="menu"] a[href*="/i/calls"] {
+      display: none !important;
+    }
+  }
+
+  &.isArticlesHidden {
+    header a[href*="/compose/articles"],
+    div#layers [role="menu"] a[href*="/compose/articles"] {
+      display: none !important;
+    }
+  }
+
   &.isTrendsHidden {
     div[data-testid="sidebarColumn"] {
       div:has(> aside > a[href="/i/premium_sign_up"]),
