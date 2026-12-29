@@ -38,6 +38,18 @@ body {
     }
   }
 
+  &.isCallsHidden {
+    #{$nav-link}[href="/i/calls"] {
+      display: none !important;
+    }
+  }
+
+  &.isArticlesHidden {
+    #{$nav-link}[href="/compose/articles"] {
+      display: none !important;
+    }
+  }
+
   &.isTrendsHidden {
     main + aside {
       section:has(> a[href="/explore"]),

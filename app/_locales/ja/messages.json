@@ -59,6 +59,12 @@
   "titleIsConnectHidden": {
     "message": "フォローするを隠す"
   },
+  "titleIsCallsHidden": {
+    "message": "通話を隠す"
+  },
+  "titleIsArticlesHidden": {
+    "message": "記事を隠す"
+  },
   "titleBasicSettings": {
     "message": "基本設定"
   },

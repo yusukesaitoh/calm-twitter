@@ -63,6 +63,12 @@
   "titleIsConnectHidden": {
     "message": "Hide Follow"
   },
+  "titleIsCallsHidden": {
+    "message": "Hide Calls"
+  },
+  "titleIsArticlesHidden": {
+    "message": "Hide Articles"
+  },
   "titleBasicSettings": {
     "message": "Basic settings"
   },
