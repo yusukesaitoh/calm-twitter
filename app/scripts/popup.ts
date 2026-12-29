@@ -9,9 +9,16 @@ import { getMessage } from "./i18n";
 // 初期化処理
 document.addEventListener("DOMContentLoaded", async () => {
   localize();
+  showVersion();
   await initValues(Object.keys(DEFAULT_SETTINGS));
   await restoreSectionStates();
 });
+
+// バージョンを表示
+function showVersion() {
+  const version = document.querySelector(".version");
+  if (version) version.textContent = chrome.runtime.getManifest().version;
+}
 
 // htmlのローカライズ
 function localize() {

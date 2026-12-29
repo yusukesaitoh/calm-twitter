@@ -20,6 +20,16 @@ h1 {
   padding:15px 10px;
   margin: 0;
   line-height: 1em;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.version {
+  font-size: 1rem;
+  font-weight: normal;
+  color: #4a5159;
 }
 
 .section-header {
